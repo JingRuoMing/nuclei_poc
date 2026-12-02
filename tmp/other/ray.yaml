@@ -6,24 +6,17 @@ info:
   severity: info
   metadata:
     fofa-query:
-    - body="ray dashboard"
-    - icon_hash=463802404
+    - title="ray dashboard"
     product: ray
     shodan-query:
-    - http.favicon.hash:463802404
-    - http.html:"ray dashboard"
-    - html:"ray dashboard"
-    vendor: ray_project
+    - http.title:"ray dashboard"
+    vendor: anyscale
     verified: true
 http:
 - method: GET
   path:
   - '{{BaseURL}}/'
   matchers:
-  - type: word
-    words:
-    - ray dashboard
-    case-insensitive: true
-  - type: favicon
-    hash:
-    - '463802404'
+  - type: regex
+    regex:
+    - (?mi)<title[^>]*>ray dashboard.*?</title>
