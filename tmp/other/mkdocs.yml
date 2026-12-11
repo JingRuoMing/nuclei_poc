@@ -1,7 +1,7 @@
 # The user manual of Foci Analyzer. Preview: mkdocs serve   Build: mkdocs build --strict (into site/)
 # Made with the tools in docs-env (tools/manual/MAINTAINING.md); screenshots and reference pages by tools/manual.
 # Published on GitHub Pages by .github/workflows/manual.yml on every push to main that changes it.
-site_name: Foci Analyzer manual
+site_name: Foci Analyzer user manual
 site_description: User manual of Foci Analyzer, detection and quantification of foci in nuclei and cells in 2D and 3D microscopy images
 site_url: https://bioimaging-nki.github.io/Foci-analyzer/
 repo_url: https://github.com/BioImaging-NKI/Foci-analyzer
@@ -46,7 +46,7 @@ nav:
       - Foci detection: guide/foci.md
       - The viewer: guide/viewer.md
       - The Results page: guide/results.md
-      - The Settings page: guide/settings-page.md
+      - The Preferences page: guide/settings-page.md
       - The results folder: guide/output-folder.md
   - Reference:
       - All settings: reference/settings.md
