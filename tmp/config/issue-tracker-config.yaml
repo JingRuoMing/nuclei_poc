@@ -55,13 +55,6 @@
 #  # these severity labels or tags (does not affect exporters. set those globally)
 #  deny-list:
 #    severity: low
-#  # duplicate-issue-check (optional) flag to enable duplicate tracking issue check
-#  duplicate-issue-check: false
-#  # duplicate-issue-page-size (optional) sets the number of issues to request per page when searching for duplicates
-#  # (GitLab returns at most 100 issues per page)
-#  duplicate-issue-page-size: 100
-#  # duplicate-issue-max-pages (optional) limits how many pages to fetch when searching for duplicates (0 = no limit)
-#  duplicate-issue-max-pages: 0
 #
 # Gitea contains configuration options for a gitea issue tracker
 #gitea:
@@ -88,10 +81,6 @@
 #    severity: low
 #  # duplicate-issue-check (optional) flag to enable duplicate tracking issue check
 #  duplicate-issue-check: false
-#  # duplicate-issue-page-size (optional) controls how many issues to fetch per page when searching for duplicates
-#  duplicate-issue-page-size: 100
-#  # duplicate-issue-max-pages (optional) limits how many pages to fetch when searching for duplicates (0 = no limit)
-#  duplicate-issue-max-pages: 0
 #
 # Jira contains configuration options for Jira issue tracker
 #jira:
@@ -101,9 +90,6 @@
 #  update-existing: false
 #  # URL is the jira application url
 #  url: https://localhost/jira
-#  # site-url is the browsable URL for the Jira instance (optional)
-#  # If not provided, issue.Self will be used. Useful for OAuth where issue.Self contains api.atlassian.com
-#  site-url: https://your-company.atlassian.net
 #  # account-id is the account-id of the Jira user or username in case of on-prem Jira
 #  account-id: test-account-id
 #  # email is the email of the user for Jira instance
@@ -132,10 +118,10 @@
 # status-not: Closed
 #  # Customfield supports name, id and freeform. name and id are to be used when the custom field is a dropdown.
 #  # freeform can be used if the custom field is just a text entry
-#  # Variables can be used to pull various pieces of data from the finding itself.
+#  # Variables can be used to pull various pieces of data from the finding itself. 
 #  # Supported variables: $CVSSMetrics, $CVEID, $CWEID, $Host, $Severity, $CVSSScore, $Name
 # custom-fields:
-#  customfield_00001:
+#  customfield_00001: 
 #    name: "Nuclei"
 #  customfield_00002:
 #    freeform: $CVSSMetrics
@@ -176,24 +162,6 @@
 #  duplicate-issue-check: false
 #  # open-state-id is the ID of the open state in Linear
 #  open-state-id: ""
-#servicenow:
-#  # instance-url is the url of the ServiceNow instance
-#  instance-url: https://example.service-now.com
-#  # username and password are the basic auth credentials of the instance
-#  username: test-username
-#  password: test-password
-#  # token is an OAuth access token, used instead of username and password when set
-#  token: ""
-#  # table is the table records are created in (defaults to incident)
-#  table: incident
-#  # category (optional) is the category of the created record
-#  category: ""
-#  # assignment-group (optional) is the name or sys_id of the assigned group
-#  assignment-group: ""
-#  # severity-as-priority sets impact and urgency from the severity of the finding
-#  severity-as-priority: false
-#  # duplicate-issue-check adds a work note to an open record of the same finding
-#  duplicate-issue-check: false
 #mongodb:
 #  # the connection string to the MongoDB database
 #  # (e.g., mongodb://root:example@localhost:27017/nuclei?ssl=false&authSource=admin)

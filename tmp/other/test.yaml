@@ -1,41 +1,103 @@
-id: template-id
+name: Test
 
-info:
-  name: Template Name
-  author: '20942'
-  severity: info
-  description: description
-  reference:
-    - https://
-  tags: tags
+on:
+  push:
+    paths-ignore:
+      - "docs/**"
+      - "**.md"
+  pull_request:
+    paths-ignore:
+      - "docs/**"
+      - "**.md"
 
-code:
-  - engine:
-      - powershell
-      - powershell.exe
-    source: |
-      script.bat
+permissions: read-all
 
+jobs:
+  test:
+    name: Unit test
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version:
+          - "3.11"
+          - "3.12"
+          - "3.13"
+    steps:
+      - uses: actions/checkout@v7
 
-# http:
-#   - raw:
-#       - |+
-#         GET /console/login/LoginForm.jsp HTTP/1.1
-#         Host: {{Hostname}}
-#         Upgrade-Insecure-Requests: 1
-#         User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.6312.58 Safari/537.36
-#         Accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3;q=0.7
-#         Accept-Encoding: gzip, deflate, br
-#         Accept-Language: zh-CN,zh;q=0.9
-#         Connection: close
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: ${{ matrix.python-version }}
 
+      - name: Install dependencies
+        run: uv sync --all-extras
 
-#     matchers-condition: and
-#     matchers:
-#       - type: word
-#         part: body
-#         words:
-#           - Oracle WebLogic Server
-#       - type: status
-#         status:
-#           - 200
+      - name: Test
+        run: uv run coverage run -m pytest
+
+      - name: Post coverage results
+        uses: coverallsapp/github-action@v2
+        with:
+          flag-name: run-${{ matrix.python-version }}
+          parallel: true
+
+  finish:
+    needs: test
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Coveralls Finished
+        uses: coverallsapp/github-action@v2
+        with:
+          parallel-finished: true
+          carryforward: run-3.11
+
+  lint:
+    name: Formatting check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Full git history is needed to get a proper list of changed test_files within `super-linter`
+          fetch-depth: 0
+
+      - name: Lint
+        uses: github/super-linter@v7
+        env:
+          VALIDATE_ALL_CODEBASE: false
+          DEFAULT_BRANCH: main
+
+          VALIDATE_JSCPD: false
+          VALIDATE_CSS: false
+          VALIDATE_BASH: false
+          VALIDATE_YAML: false
+          VALIDATE_PYTHON_PYLINT: false
+          VALIDATE_NATURAL_LANGUAGE: false
+          VALIDATE_MARKDOWN: false
+          VALIDATE_PYTHON_PYINK: false
+
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+          LINTER_RULES_PATH: /
+          PYTHON_BLACK_CONFIG_FILE: pyproject.toml
+          PYTHON_ISORT_CONFIG_FILE: pyproject.toml
+          PYTHON_MYPY_CONFIG_FILE: pyproject.toml
+          PYTHON_FLAKE8_CONFIG_FILE: .flake8
+
+  test_docs:
+    name: Test docs
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: uv sync --extra docs --extra client
+
+      - name: Build docs
+        run: uv run sphinx-build -b html docs public
