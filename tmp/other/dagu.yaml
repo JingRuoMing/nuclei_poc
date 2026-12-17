@@ -5,16 +5,21 @@ info:
   tags: detect,tech,dagu
   severity: info
   metadata:
+    fofa-query:
+    - icon_hash="1995100989"
+    - icon_hash="-423444574"
     product: dagu
     shodan-query:
-    - title:"dagu"
-    vendor: dagucloud
+    - http.favicon.hash:1995100989
+    - http.favicon.hash:-423444574
+    vendor: dagu
     verified: true
 http:
 - method: GET
   path:
   - '{{BaseURL}}/'
   matchers:
-  - type: regex
-    regex:
-    - (?mi)<title[^>]*>dagu.*?</title>
+  - type: favicon
+    hash:
+    - '-423444574'
+    - '1995100989'

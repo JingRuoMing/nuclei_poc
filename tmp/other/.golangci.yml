@@ -1,63 +1,32 @@
-version: '2'
-run:
-  timeout: 5m
-linters:
-  enable:
-    - decorder
-    - errorlint
-    - gocyclo
-    - govet
-    - gosec
-    - gosmopolitan
-    - intrange
-    - misspell
-    - predeclared
-    - reassign
-    - staticcheck
-    - unconvert
-    - unparam
-    - usestdlibvars
-    - wastedassign
-    - copyloopvar
-    - tparallel
-    - gochecknoglobals
-    - nolintlint
-    - modernize
-    - gocritic
-  settings:
-    govet:
-      enable:
-        - shadow
-    gocyclo:
-      min-complexity: 30
-    gosec:
-      excludes:
-        - G404             # deterministic RNG in tests/benchmarks only
-  exclusions:
-    generated: lax
-    rules:
-      - linters:
-          - gochecknoglobals
-          - gosec
-          - gocyclo
-        path: _test\.go
-    presets:
-      - comments
-      - common-false-positives
-      - legacy
-      - std-error-handling
-    paths:
-      - third_party$
-      - builtin$
-      - examples$
+linters-settings:
+  golint:
+    min-confidence: 0
 
-formatters:
+  misspell:
+    locale: US
+
+linters:
+  disable-all: true
   enable:
-    - gofmt
+    - typecheck
     - goimports
-  exclusions:
-    generated: lax
-    paths:
-      - third_party$
-      - builtin$
-      - examples$
+    - misspell
+    - govet
+    - golint
+    - ineffassign
+    - gosimple
+    - deadcode
+    - unparam
+    - unused
+    - structcheck
+    - prealloc
+    - maligned
+    - unconvert
+
+issues:
+  exclude-use-default: false
+  exclude:
+      - should have a package comment
+      - error strings should not be capitalized or end with punctuation or a newline
+service:
+  golangci-lint-version: 1.35.0 # use the fixed version to not introduce new linters unexpectedly
