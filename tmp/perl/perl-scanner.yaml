@@ -4,7 +4,7 @@ info:
   name: Perl File Scanner
   author: geeknik
   severity: info
- 
+  tags: perl,file
 
 file:
   - extensions:
