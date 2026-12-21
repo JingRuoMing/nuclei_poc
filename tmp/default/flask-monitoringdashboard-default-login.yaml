@@ -1,4 +1,5 @@
 id: flask-monitoringdashboard-default-login
+
 info:
   name: Flask-MonitoringDashboard - Default Login
   author: franco944796
@@ -13,23 +14,26 @@ info:
   classification:
     cwe-id: CWE-1393
   metadata:
-    runzero-match: any(each(service["http.bodies"]), {# matches `<html lang="en" ng-app="fmdApp">`})
-    fofa-query: body="ng-app=\"fmdApp\""
+    verified: true
     max-request: 2
+    vendor: flask-dashboard
     product: flask-monitoringdashboard
     shodan-query: http.html:"fmdApp"
-    vendor: flask-dashboard
-    verified: true
-  tags: default-login,flask,flask-monitoringdashboard
+    fofa-query: body="ng-app=\"fmdApp\""
+  tags: flask,flask-monitoringdashboard,default-login
+
 variables:
   username: "admin"
   password: "admin"
+
 flow: http(1) && http(2)
+
 http:
   - raw:
       - |
         GET /dashboard/login HTTP/1.1
         Host: {{Hostname}}
+
     matchers:
       - type: dsl
         dsl:
@@ -37,6 +41,7 @@ http:
           - 'contains(body, "ng-app=\"fmdApp\"")'
         condition: and
         internal: true
+
   - raw:
       - |
         POST /dashboard/login HTTP/1.1
@@ -44,6 +49,7 @@ http:
         Content-Type: application/x-www-form-urlencoded
 
         name={{username}}&password={{password}}
+
     matchers:
       - type: dsl
         dsl:
@@ -51,4 +57,4 @@ http:
           - 'contains(location, "/dashboard/")'
           - 'contains(to_lower(header), "set-cookie: session=")'
         condition: and
-        # digest: 490a0046304402207dab6ec6ca9b2c8d4b623060c47379962f170730fd5bc98db74dd4c1ebb0798302204ef5a045d06fca049b0eab946f9d4fc787083a00e4140b5f9dbff52c9e57ba8f:922c64590222798bb761d5b6d8e72950
+# digest: 490a0046304402207dab6ec6ca9b2c8d4b623060c47379962f170730fd5bc98db74dd4c1ebb0798302204ef5a045d06fca049b0eab946f9d4fc787083a00e4140b5f9dbff52c9e57ba8f:922c64590222798bb761d5b6d8e72950
