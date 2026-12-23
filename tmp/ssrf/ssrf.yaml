@@ -1,23 +1,16 @@
-id: SSRF
+template:
+   name: param-ssrf
+   severity: info
+   author: zoidsec
+   description: Server-Side Request Forgery Parameter Based
 
-info:
-  name: SSRF Raw Request
-  author: Luca Marsilia
-  severity: critical
+request:
+   payloads: 
+      - http://zsvsszmbku3xldyywzg1jc0nkeq6ev.burpcollaborator.net
 
-requests:
-  - raw:
-    -  |
-        GET /?searchUrl={{FUZZ}} HTTP/1.1
-        Host: {{Hostname}}
-        User-Agent: Mozilla/5.0 (Windows NT 10.0; rv:68.0) Gecko/20100101 Firefox/68.0
-        Connection: close
-        Upgrade-Insecure-Requests: 1
-        Content-Length: 205
-    payloads:
-      FUZZ: ssrf.txt    
-    matchers:
-      - type: word
-        part: interactsh_protocol # Confirms the DNS Interaction
-        words:
-          - "dns"
+   paths: false
+response:
+   statusCode: 200
+   patterns: 
+      - lszm4qbbva85dqtcuv393czjkgz
+
