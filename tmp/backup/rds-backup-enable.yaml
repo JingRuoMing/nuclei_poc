@@ -43,15 +43,15 @@ code:
       - sh
       - bash
     source: |
-         aws rds describe-db-instances --region $region --db-instance-identifier $db --query 'DBInstances[*].BackupRetentionPeriod'
+         aws rds describe-db-instances --region $region --db-instance-identifier $db --query 'DBInstances[*].BackupRetentionPeriod' --output json
 
     matchers:
-      - type: word
-        words:
-          - '0'
+      - type: regex
+        regex:
+          - '\[\s*0\s*\]'
 
     extractors:
       - type: dsl
         dsl:
           - '"Automated backups are not enabled for " + db + " RDS database instance"'
-# digest: 4a0a00473045022100886ff717bb53ef7b235b73d9d22a861dee9a08a2c196289d611085a7e0418faa02200ad55fc97ce71f4828dc428a743be339174c1fdd6b0e68b4501e0ef6acf6b9de:922c64590222798bb761d5b6d8e72950
+# digest: 490a0046304402202747d3472cc15d3b83d7a8fccfd954c9c53512d2195e85bcdfefbcf3a4228a6802205ffa348a1ce80edfaa98ab538652cc29c87ebab9bf8b449fc7e4a64b8407302b:922c64590222798bb761d5b6d8e72950

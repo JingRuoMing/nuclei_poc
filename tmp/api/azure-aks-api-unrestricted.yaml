@@ -45,12 +45,14 @@ code:
 
     matchers-condition: and
     matchers:
-      - type: word
+      - type: regex
         part: body
+        regex:
+          - '"[0-9a-fA-F.:]+(/[0-9]{1,3})?"'
         negative: true
 
     extractors:
       - type: dsl
         dsl:
           - 'name + " in " + resourceGroup + " does not have authorized IP ranges configured for AKS API server access"'
-# digest: 4a0a00473045022100bdf13a48790a4d49fcabdcf48a6df24476b55cc291e72f2e31fcb53496c19e3c02206dda4fa2ed186ab3c8ac9dc98854b51611fc876f6bfdb52438b0d3e23332ab0d:922c64590222798bb761d5b6d8e72950
+# digest: 4a0a00473045022009f42cc8f48d82ec2d7cae1de9b9ea73bd04a1d35c5654c0b566a2416dcd92db022100c8d09a56f9c1127f8f917a3fc4442b5bfbfb31cebbc1c7b86b480a16ada40bc8:922c64590222798bb761d5b6d8e72950

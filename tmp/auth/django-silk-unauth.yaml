@@ -1,4 +1,5 @@
 id: django-silk-unauth
+
 info:
   name: Django Silk - Unauthenticated Profiler Access
   author: franco944796
@@ -15,20 +16,22 @@ info:
   classification:
     cwe-id: CWE-306
   metadata:
-    fofa-query: 'title="Silky - Summary"'
+    verified: true
+    vendor: jazzband
     product: django-silk
     shodan-query: 'http.title:"Silky - Summary"'
-    vendor: jazzband
-    verified: true
-  tags: django,django-silk,exposure,misconfig,silk,unauth
+    fofa-query: 'title="Silky - Summary"'
+  tags: django,silk,django-silk,exposure,misconfig,unauth
+
 http:
   - method: GET
     path:
       - "{{BaseURL}}/silk/"
+
     matchers:
       - type: dsl
         dsl:
           - 'status_code == 200'
           - 'contains_all(body, "<title>Silky - Summary</title>", "Most Time Overall")'
         condition: and
-        # digest: 490a0046304402203fe47866eb47a6cf6d3dd438a583486e5d02ad42310c37d8fd43c2621acfe26f02202a19c92e2625ece9d03dd82c3f089eac5725797af0e54c9750d0b74541324485:922c64590222798bb761d5b6d8e72950
+# digest: 490a0046304402203fe47866eb47a6cf6d3dd438a583486e5d02ad42310c37d8fd43c2621acfe26f02202a19c92e2625ece9d03dd82c3f089eac5725797af0e54c9750d0b74541324485:922c64590222798bb761d5b6d8e72950

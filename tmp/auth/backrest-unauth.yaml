@@ -1,4 +1,5 @@
 id: backrest-unauth
+
 info:
   name: Backrest - Unauthenticated Access
   author: bx33661
@@ -16,19 +17,23 @@ info:
   classification:
     cwe-id: CWE-306
   metadata:
-    fofa-query: title="Backrest"
+    verified: true
+    vendor: garethgeorge
     product: backrest
     shodan-query: http.title:"Backrest"
-    vendor: garethgeorge
-    verified: true
-  tags: backrest,backup,misconfig,unauth
+    fofa-query: title="Backrest"
+  tags: misconfig,backrest,unauth,backup
+
 flow: http(1) && http(2)
+
 http:
   - method: GET
     path:
       - "{{BaseURL}}/"
+
     host-redirects: true
     max-redirects: 2
+
     matchers:
       - type: dsl
         internal: true
@@ -36,6 +41,7 @@ http:
           - 'status_code == 200'
           - 'contains_all(body, "<title>Backrest</title>", "<div id=\"app\">")'
         condition: and
+
   - raw:
       - |
         POST /v1.Backrest/GetConfig HTTP/1.1
@@ -44,6 +50,7 @@ http:
         Connect-Protocol-Version: 1
 
         {}
+
     matchers:
       - type: dsl
         dsl:
@@ -52,4 +59,4 @@ http:
           - 'regex("\"version\"\\s*:\\s*[0-9]+", body)'
           - 'contains_all(body, "\"auth\"", "\"repos\"", "\"plans\"", "\"instance\"", "\"modno\"")'
         condition: and
-        # digest: 490a00463044022026bec005b8987d5e77eb38080029f62cc7dfa95368a1d9c9e0a1a7869218fcf4022027a989d60bfe05f218d2de9576788428f7043c2eb2c875fe131cce76716b6db4:922c64590222798bb761d5b6d8e72950
+# digest: 490a00463044022026bec005b8987d5e77eb38080029f62cc7dfa95368a1d9c9e0a1a7869218fcf4022027a989d60bfe05f218d2de9576788428f7043c2eb2c875fe131cce76716b6db4:922c64590222798bb761d5b6d8e72950

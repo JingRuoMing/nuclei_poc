@@ -1,80 +1,107 @@
-# The user manual of Foci Analyzer. Preview: mkdocs serve   Build: mkdocs build --strict (into site/)
-# Made with the tools in docs-env (tools/manual/MAINTAINING.md); screenshots and reference pages by tools/manual.
-# Published on GitHub Pages by .github/workflows/manual.yml on every push to main that changes it.
-site_name: Foci Analyzer user manual
-site_description: User manual of Foci Analyzer, detection and quantification of foci in nuclei and cells in 2D and 3D microscopy images
-site_url: https://bioimaging-nki.github.io/Foci-analyzer/
-repo_url: https://github.com/BioImaging-NKI/Foci-analyzer
-repo_name: Foci-analyzer
-docs_dir: manual
-copyright: Foci Analyzer · BioImaging Facility, Netherlands Cancer Institute
+# NOTE: the mkdocs dependencies will need to be installed out of
+# band until this whole thing gets more automated:
+#
+#     pip install -r mkdocs-requirements.txt
+#
+
+site_name: urfave/cli
+site_url: https://cli.urfave.org/
+repo_url: https://github.com/urfave/cli
+edit_uri: edit/main/docs/
+nav:
+  - Home:
+      - Welcome: index.md
+      - Contributing: CONTRIBUTING.md
+      - Code of Conduct: CODE_OF_CONDUCT.md
+      - Releasing: RELEASING.md
+      - Security: SECURITY.md
+      - Migrate v1 to v2: migrate-v1-to-v2.md
+  - v2 Manual:
+      - Getting Started: v2/getting-started.md
+      - Migrating From Older Releases: v2/migrating-from-older-releases.md
+      - Examples:
+          - Greet: v2/examples/greet.md
+          - Arguments: v2/examples/arguments.md
+          - Flags: v2/examples/flags.md
+          - Subcommands: v2/examples/subcommands.md
+          - Subcommands Categories: v2/examples/subcommands-categories.md
+          - Exit Codes: v2/examples/exit-codes.md
+          - Combining Short Options: v2/examples/combining-short-options.md
+          - Bash Completions: v2/examples/bash-completions.md
+          - Generated Help Text: v2/examples/generated-help-text.md
+          - Version Flag: v2/examples/version-flag.md
+          - Timestamp Flag: v2/examples/timestamp-flag.md
+          - Suggestions: v2/examples/suggestions.md
+          - Full API Example: v2/examples/full-api-example.md
+  - v1 Manual:
+      - Getting Started: v1/getting-started.md
+      - Migrating to v2: v1/migrating-to-v2.md
+      - Examples:
+          - Greet: v1/examples/greet.md
+          - Arguments: v1/examples/arguments.md
+          - Flags: v1/examples/flags.md
+          - Subcommands: v1/examples/subcommands.md
+          - Subcommands (Categories): v1/examples/subcommands-categories.md
+          - Exit Codes: v1/examples/exit-codes.md
+          - Combining Short Options: v1/examples/combining-short-options.md
+          - Bash Completions: v1/examples/bash-completions.md
+          - Generated Help Text: v1/examples/generated-help-text.md
+          - Version Flag: v1/examples/version-flag.md
 
 theme:
   name: material
-  logo: images/logo.png
-  favicon: images/logo.png
-  font: false  # system fonts: no requests to Google
   palette:
     - media: "(prefers-color-scheme: light)"
       scheme: default
-      primary: custom
-      accent: custom
-      toggle: { icon: material/weather-night, name: Dark mode }
+      toggle:
+        icon: material/brightness-4
+        name: dark mode
     - media: "(prefers-color-scheme: dark)"
       scheme: slate
-      primary: custom
-      accent: custom
-      toggle: { icon: material/weather-sunny, name: Light mode }
+      toggle:
+        icon: material/brightness-7
+        name: light mode
   features:
-    - navigation.tabs
-    - navigation.sections
+    - content.code.annotate
     - navigation.top
-    - navigation.footer
-    - toc.follow
-    - search.suggest
-    - search.highlight
-    - content.code.copy
-
-nav:
-  - Home: index.md
-  - Getting started:
-      - Installation: start/install.md
-      - Your first analysis: start/first-analysis.md
-  - User guide:
-      - The Experiment page: guide/experiment.md
-      - Settings and analyzing: guide/analyze.md
-      - Foci detection: guide/foci.md
-      - The viewer: guide/viewer.md
-      - The Results page: guide/results.md
-      - The Preferences page: guide/settings-page.md
-      - The results folder: guide/output-folder.md
-  - Reference:
-      - All settings: reference/settings.md
-      - Models: reference/models.md
-      - Keys and menus: reference/keys.md
-      - Table columns: reference/tables.md
-      - How the analysis works: reference/analysis.md
-  - Help:
-      - Questions and problems: help/faq.md
-
+    - navigation.instant
+    - navigation.expand
+    - navigation.sections
+    - navigation.tabs
+    - navigation.tabs.sticky
 plugins:
+  - git-revision-date-localized
   - search
-  - glightbox:
-      zoomable: true
-      skip_classes: [no-lightbox]
-
+  - tags
+# NOTE: this is the recommended configuration from
+# https://squidfunk.github.io/mkdocs-material/setup/extensions/#recommended-configuration
 markdown_extensions:
+  - abbr
   - admonition
   - attr_list
   - def_list
+  - footnotes
+  - meta
   - md_in_html
-  - tables
-  - toc: { permalink: true }
+  - toc:
+      permalink: true
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.betterem:
+      smart_enable: all
+  - pymdownx.caret
   - pymdownx.details
   - pymdownx.emoji:
-      emoji_index: !!python/name:material.extensions.emoji.twemoji
-      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+      emoji_index: !!python/name:materialx.emoji.twemoji
+      emoji_generator: !!python/name:materialx.emoji.to_svg
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
   - pymdownx.keys
+  - pymdownx.mark
+  - pymdownx.smartsymbols
   - pymdownx.superfences
-
-extra_css: [assets/manual.css]
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+  - pymdownx.tilde

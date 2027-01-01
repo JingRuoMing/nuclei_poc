@@ -1,4 +1,5 @@
 id: nfs-mountd-export-enum
+
 info:
   name: NFS mountd Export List - Enumeration
   author: meisterlos
@@ -9,12 +10,13 @@ info:
     - https://book.hacktricks.xyz/pentesting/pentesting-nfs-service
     - https://nmap.org/nsedoc/scripts/nfs-showmount.html
   metadata:
-    fofa-query: protocol="nfs" || port="111"
     max-request: 3
+    vendor: linux-nfs
     product: nfs-utils
     shodan-query: port:111 "mountd" "nfs"
-    vendor: linux-nfs
-  tags: discovery,enum,js,mountd,network,nfs,rpc
+    fofa-query: protocol="nfs" || port="111"
+  tags: js,network,nfs,rpc,mountd,enum,discovery
+
 javascript:
   - pre-condition: |
       isPortOpen(Host, 111);
@@ -192,12 +194,15 @@ javascript:
         Export({ nfs_exports: lines.join(';'), mountd_port: String(mountdPort), count: String(entries.length) });
         return 'NFS_EXPORTS port=' + mountdPort + ' count=' + entries.length;
       })()
+
     args:
       Host: "{{Host}}"
+
     matchers:
       - type: dsl
         dsl:
           - 'contains(response, "nfs_exports:")'
+
     extractors:
       - type: regex
         part: response
@@ -205,4 +210,4 @@ javascript:
         name: nfs_exports
         regex:
           - 'nfs_exports:([^ \\]]+)'
-        # digest: 490a0046304402202c56e8e1465f3b34fe5b2aff43abf60476b2a58cbd42bd4732a7edef0968528d02200eab442855c6fc304f4c422f0ba3e015596642f363e97b0ad19728113cc57e2c:922c64590222798bb761d5b6d8e72950
+# digest: 490a0046304402202c56e8e1465f3b34fe5b2aff43abf60476b2a58cbd42bd4732a7edef0968528d02200eab442855c6fc304f4c422f0ba3e015596642f363e97b0ad19728113cc57e2c:922c64590222798bb761d5b6d8e72950

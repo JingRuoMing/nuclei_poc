@@ -29,3 +29,4 @@ http:
           - 'status_code == 200'
           - 'contains_all(body, "Warpgate</title>", "/@warpgate", "favicon.svg", "#app{display:none}")'
         condition: and
+# digest-v2: 4b0a00483046022100a0b9a7907b300cafbe7cc0c2a0e9ae9fd5cc44a082b0f582fca375ac9441d47f022100d5e7315df5dbb224cd6f66f11ee05c58234197103dc06a8a8c0078e6da83cde1:0b85b152d1516e4b4a020734d17bcc4a

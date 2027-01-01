@@ -1,4 +1,5 @@
 id: rsync-anonymous-access
+
 info:
   name: Rsync Anonymous Module Access - Detect
   author: meisterlos
@@ -13,13 +14,14 @@ info:
     - https://nmap.org/nsedoc/scripts/rsync-list-modules.html
     - https://book.hacktricks.xyz/pentesting/873-pentesting-rsync
   metadata:
-    fofa-query: protocol="rsync"
+    verified: true
     max-request: 1
+    vendor: samba
     product: rsync
     shodan-query: port:873
-    vendor: samba
-    verified: true
-  tags: js,misconfig,network,rsync,unauth,vuln
+    fofa-query: protocol="rsync"
+  tags: js,network,rsync,misconfig,unauth,vuln
+
 javascript:
   - pre-condition: |
       isPortOpen(Host, Port);
@@ -76,15 +78,18 @@ javascript:
 
         return result;
       })()
+
     args:
       Host: "{{Host}}"
       Port: "873"
+
     matchers:
       - type: dsl
         dsl:
           - 'contains(response, "rsync_anon:")'
           - 'contains(response, "file_count:")'
         condition: and
+
     extractors:
       - type: regex
         part: response
@@ -92,4 +97,4 @@ javascript:
         name: rsync_anonymous_module
         regex:
           - 'rsync_anon:([^ \]]+)'
-        # digest: 4a0a00473045022031187c9a04495d7c195881881b1cc150aed542bbbcbc3bd1e4554879c290810b022100d66200abd4853dec771ef4d8ee825e279710ae0fbb08959f8634e076984ed834:922c64590222798bb761d5b6d8e72950
+# digest: 4a0a00473045022031187c9a04495d7c195881881b1cc150aed542bbbcbc3bd1e4554879c290810b022100d66200abd4853dec771ef4d8ee825e279710ae0fbb08959f8634e076984ed834:922c64590222798bb761d5b6d8e72950

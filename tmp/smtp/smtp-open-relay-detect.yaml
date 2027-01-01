@@ -1,4 +1,5 @@
 id: smtp-open-relay-detect
+
 info:
   name: SMTP Open Relay - Detect
   author: meisterlos
@@ -13,13 +14,14 @@ info:
     - https://www.postfix.org/SMTPD_ACCESS_README.html
     - https://www.mailhardener.com/kb/open-relay
   metadata:
-    fofa-query: protocol="smtp"
+    verified: true
     max-request: 2
+    vendor: postfix
     product: postfix
     shodan-query: product:"postfix" port:25
-    vendor: postfix
-    verified: true
-  tags: intrusive,js,mail,misconfig,network,relay,smtp,vuln
+    fofa-query: protocol="smtp"
+  tags: js,network,smtp,mail,misconfig,relay,intrusive,vuln
+
 javascript:
   - code: |
       (function() {
@@ -48,12 +50,15 @@ javascript:
         }
         return '';
       })()
+
     args:
       Host: "{{Host}}"
+
     matchers:
       - type: dsl
         dsl:
           - 'contains(response, "open_relay:")'
+
     extractors:
       - type: regex
         part: response
@@ -61,4 +66,4 @@ javascript:
         name: smtp_open_relay_port
         regex:
           - 'port:(\d+)'
-        # digest: 4a0a0047304502201e31fd39bf395498195daeb20579b63d038995b9565867a5cfee5b0d1b7c624d022100bacffa509ca9bf888f81534c886d29aa93b62fdd629ddea43e8ffac982b23bf8:922c64590222798bb761d5b6d8e72950
+# digest: 4a0a0047304502201e31fd39bf395498195daeb20579b63d038995b9565867a5cfee5b0d1b7c624d022100bacffa509ca9bf888f81534c886d29aa93b62fdd629ddea43e8ffac982b23bf8:922c64590222798bb761d5b6d8e72950

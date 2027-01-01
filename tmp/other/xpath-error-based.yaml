@@ -1,4 +1,5 @@
 id: xpath-error-based
+
 info:
   name: Error Based XPath Injection
   author: enesbaldemir
@@ -13,7 +14,8 @@ info:
     cwe-id: CWE-643
   metadata:
     max-request: 2
-  tags: dast,error,injection,vuln,xpath
+  tags: xpath,injection,error,dast,vuln
+
 http:
   - pre-condition:
       - type: dsl
@@ -21,16 +23,19 @@ http:
           - 'method == "GET"'
           - 'method == "POST"'
         condition: or
+
     payloads:
       injection:
         - "'"
         - "\""
+
     fuzzing:
       - part: request
         type: postfix
         mode: single
         fuzz:
           - "{{injection}}"
+
     stop-at-first-match: true
     matchers:
       - type: regex
@@ -43,4 +48,4 @@ http:
           - "net\\.sf\\.saxon\\.trans\\.XPathException"
           - "System\\.Xml\\.XPath\\.XPathException"
           - "Nokogiri::XML::XPath::SyntaxError"
-        # digest: 4a0a004730450220302306179daaf9d6e102d9edb6f9429cc8753a3809f5e4eca1952148f3200d5b022100b22dd10d2909d2c1ff2ddb8730cf93a960cc808c427c7a639bf8b710314c7b53:922c64590222798bb761d5b6d8e72950
+# digest: 4a0a004730450220302306179daaf9d6e102d9edb6f9429cc8753a3809f5e4eca1952148f3200d5b022100b22dd10d2909d2c1ff2ddb8730cf93a960cc808c427c7a639bf8b710314c7b53:922c64590222798bb761d5b6d8e72950

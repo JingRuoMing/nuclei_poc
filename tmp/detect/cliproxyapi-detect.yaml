@@ -1,4 +1,5 @@
 id: cliproxyapi-detect
+
 info:
   name: CLIProxyAPI - Detect
   author: rxerium,shadowserver
@@ -8,18 +9,21 @@ info:
     - https://help.router-for.me/
     - https://github.com/router-for-me/CLIProxyAPI
   metadata:
+    verified: true
     max-request: 1
+    vendor: router-for-me
     product: cliproxyapi
     shodan-query: 'http.title:"CLIProxyAPI"'
-    vendor: router-for-me
-    verified: true
-  tags: ai,cliproxyapi,detect,tech
+  tags: tech,ai,cliproxyapi,detect
+
 http:
   - method: GET
     path:
       - "{{BaseURL}}"
+
     host-redirects: true
     max-redirects: 3
+
     matchers-condition: and
     matchers:
       - type: word
@@ -27,7 +31,8 @@ http:
         words:
           - 'CLIProxyAPI Dashboard'
           - 'Management dashboard for CLIProxyAPI'
+
       - type: status
         status:
           - 200
-        # digest: 4b0a00483046022100b60102408baa2f94032052a9772172b1005a1916a765deb1c62c365d614344f2022100df23896a8428f18d78e8f949b6810340c7801c75e68cbe744129106b3295d99f:922c64590222798bb761d5b6d8e72950
+# digest: 4b0a00483046022100b60102408baa2f94032052a9772172b1005a1916a765deb1c62c365d614344f2022100df23896a8428f18d78e8f949b6810340c7801c75e68cbe744129106b3295d99f:922c64590222798bb761d5b6d8e72950

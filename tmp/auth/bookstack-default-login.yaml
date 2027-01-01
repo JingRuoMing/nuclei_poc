@@ -1,4 +1,5 @@
 id: bookstack-default-login
+
 info:
   name: BookStack - Default Login
   author: s4e-io
@@ -14,23 +15,26 @@ info:
     cwe-id: CWE-522
     cpe: cpe:2.3:a:bookstackapp:bookstack:*:*:*:*:*:*:*:*
   metadata:
-    runzero-match: any(each(service["html.titles"]), {# matches "^BookStack$"})
-    fofa-query: body="BookStack" || title="bookstack"
+    verified: true
     max-request: 3
+    vendor: bookstackapp
     product: bookstack
     shodan-query: http.html:"BookStack"
-    vendor: bookstackapp
-    verified: true
+    fofa-query: body="BookStack" || title="bookstack"
   tags: bookstack,default-login
+
 variables:
   username: "admin@admin.com"
   password: "password"
+
 flow: http(1) && http(2) && http(3)
+
 http:
   - raw:
       - |
         GET /login HTTP/1.1
         Host: {{Hostname}}
+
     matchers:
       - type: dsl
         internal: true
@@ -39,6 +43,7 @@ http:
           - 'contains(header, "bookstack_session")'
           - 'status_code == 200'
         condition: and
+
     extractors:
       - type: regex
         name: csrf
@@ -47,6 +52,7 @@ http:
         regex:
           - 'name="_token"\s+value="([^"]+)"'
         internal: true
+
   - raw:
       - |
         POST /login HTTP/1.1
@@ -54,6 +60,7 @@ http:
         Content-Type: application/x-www-form-urlencoded
 
         _token={{csrf}}&email={{url_encode(username)}}&password={{url_encode(password)}}
+
     matchers:
       - type: dsl
         internal: true
@@ -61,10 +68,12 @@ http:
           - '!contains(location, "/login")'
           - 'status_code == 302'
         condition: and
+
   - raw:
       - |
         GET / HTTP/1.1
         Host: {{Hostname}}
+
     matchers:
       - type: dsl
         dsl:
@@ -72,4 +81,4 @@ http:
           - 'contains(content_type, "text/html")'
           - 'status_code == 200'
         condition: and
-        # digest: 4a0a0047304502210095f4ff9e3ef63e579bbcd0463dabeacae9dc9c3709f41e1300d22f013352e7900220072d63d0f9d38b419e145ba2c822664f9d8e6534f4e42068763257af3751fc56:922c64590222798bb761d5b6d8e72950
+# digest: 4a0a0047304502210095f4ff9e3ef63e579bbcd0463dabeacae9dc9c3709f41e1300d22f013352e7900220072d63d0f9d38b419e145ba2c822664f9d8e6534f4e42068763257af3751fc56:922c64590222798bb761d5b6d8e72950

@@ -1,4 +1,5 @@
 id: forgejo-panel
+
 info:
   name: Forgejo - Panel
   author: HaroonArshad-53
@@ -9,19 +10,20 @@ info:
     - https://forgejo.org/
     - https://codeberg.org/forgejo/forgejo
   metadata:
-    runzero-match: service["product"] contains "Forgejo:Forgejo"
-    fofa-query: body="Powered by Forgejo"
-    google-query: '"Powered by Forgejo" "Sign in"'
+    verified: true
     max-request: 1
+    vendor: forgejo
     product: forgejo
     shodan-query: http.html:"Powered by Forgejo"
-    vendor: forgejo
-    verified: true
-  tags: detect,discovery,forgejo,git,panel
+    fofa-query: body="Powered by Forgejo"
+    google-query: '"Powered by Forgejo" "Sign in"'
+  tags: panel,forgejo,git,detect,discovery
+
 http:
   - method: GET
     path:
       - "{{BaseURL}}/user/login"
+
     matchers-condition: and
     matchers:
       - type: dsl
@@ -29,4 +31,4 @@ http:
           - 'status_code == 200'
           - 'contains_all(body, "Powered by Forgejo", "action=\"/user/login\"", "id=\"user_name\"")'
         condition: and
-        # digest: 4b0a00483046022100c0323b697f1fc2af694f9ebfcf5458ade0844a196ee5744c3c632c1714a3b83f022100adfc359a760c0726d9e30ad776a147e26534eb07d2590cb22de635e781906127:922c64590222798bb761d5b6d8e72950
+# digest: 4b0a00483046022100c0323b697f1fc2af694f9ebfcf5458ade0844a196ee5744c3c632c1714a3b83f022100adfc359a760c0726d9e30ad776a147e26534eb07d2590cb22de635e781906127:922c64590222798bb761d5b6d8e72950

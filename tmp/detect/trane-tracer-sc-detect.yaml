@@ -1,4 +1,5 @@
 id: trane-tracer-sc-detect
+
 info:
   name: Trane Tracer SC/SC+ - Detect
   author: pjoaquin
@@ -10,16 +11,19 @@ info:
   classification:
     cpe: cpe:2.3:h:trane:tracer_sc:*:*:*:*:*:*:*:*
   metadata:
-    max-request: 1
-    product: tracer_sc
-    vendor: trane
     verified: true
-  tags: discovery,hvac,ics,iot,tracer,trane
+    max-request: 1
+    vendor: trane
+    product: tracer_sc
+  tags: trane,tracer,ics,iot,hvac,discovery
+
 http:
   - method: GET
     path:
       - "{{BaseURL}}/evox/about"
+
     host-redirects: false
+
     matchers-condition: and
     matchers:
       - type: word
@@ -28,13 +32,15 @@ http:
           - 'xmlns:trane="trane:evox"'
           - 'name="serverName"'
         condition: and
+
       - type: status
         status:
           - 200
+
     extractors:
       - type: regex
         name: version
         group: 1
         regex:
           - 'name="productVersion" val="([^"]*)"'
-        # digest: 4a0a0047304502204148e125bf1744dfdb5fcf9dee68af014a025ece227f6f64eeb76545d14252e0022100aeec2b197831347bf3d33dd84c8e3b24bb93868a3c202dffae2711fb8c0630f3:922c64590222798bb761d5b6d8e72950
+# digest: 4a0a0047304502204148e125bf1744dfdb5fcf9dee68af014a025ece227f6f64eeb76545d14252e0022100aeec2b197831347bf3d33dd84c8e3b24bb93868a3c202dffae2711fb8c0630f3:922c64590222798bb761d5b6d8e72950
